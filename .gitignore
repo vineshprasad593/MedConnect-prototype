@@ -1,0 +1,4 @@
+.env
+aichat/
+venv/
+__pycache__/

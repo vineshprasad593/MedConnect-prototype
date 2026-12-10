@@ -1,0 +1,853 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Caretaker Services — MedConnect</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'navy': '#0B2249',
+        'on-navy': '#FFFFFF',
+        'emergency': '#DC2626',
+        'on-emergency': '#FFFFFF',
+        'emergency-container': '#FEE2E2',
+        'on-emergency-container': '#991B1B',
+        'light-primary': '#0047C1',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#155EEF',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#475C9A',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#EFF4FF',
+        'light-on-secondary-container': '#0B2249',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FFFFFF',
+        'light-on-background': '#0B2249',
+        'light-surface': '#FFFFFF',
+        'light-surface-dim': '#E8ECF4',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F6F8FC',
+        'light-surface-container': '#EFF4FF',
+        'light-surface-container-high': '#E5ECF9',
+        'light-surface-container-highest': '#DBE4F5',
+        'light-on-surface': '#0B2249',
+        'light-surface-variant': '#E2E8F0',
+        'light-on-surface-variant': '#475569',
+        'light-outline': '#64748B',
+        'light-outline-variant': '#CBD5E1',
+        'light-inverse-surface': '#0B2249',
+        'light-inverse-on-surface': '#F8FAFC',
+        'light-inverse-primary': '#B4C5FF',
+        'light-shadow': '#0B2249',
+        'light-scrim': '#0B2249',
+        'dark-primary': '#B4C5FF',
+        'dark-on-primary': '#002979',
+        'dark-primary-container': '#155EEF',
+        'dark-on-primary-container': '#FFFFFF',
+        'dark-secondary': '#B4C5FF',
+        'dark-on-secondary': '#142C69',
+        'dark-secondary-container': '#1E3A6E',
+        'dark-on-secondary-container': '#E2E8F0',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#0B1120',
+        'dark-on-background': '#F1F5F9',
+        'dark-surface': '#0B1120',
+        'dark-surface-dim': '#0B1120',
+        'dark-surface-bright': '#1E293B',
+        'dark-surface-container-lowest': '#070B14',
+        'dark-surface-container-low': '#111827',
+        'dark-surface-container': '#1E293B',
+        'dark-surface-container-high': '#273549',
+        'dark-surface-container-highest': '#334155',
+        'dark-on-surface': '#F1F5F9',
+        'dark-surface-variant': '#334155',
+        'dark-on-surface-variant': '#CBD5E1',
+        'dark-outline': '#94A3B8',
+        'dark-outline-variant': '#334155',
+        'dark-inverse-surface': '#F1F5F9',
+        'dark-inverse-on-surface': '#0B2249',
+        'dark-inverse-primary': '#0047C1',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Wix Madefor Display"', 'sans-serif'],
+        'headline': ['"Wix Madefor Display"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['52px', { lineHeight: '60px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '30px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['17px', { lineHeight: '27px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0.25px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'surface-exit': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Wix+Madefor+Display:wght@500;600;700&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    dialog#medconnect-drawer {
+      transition: transform 250ms cubic-bezier(0.2, 0, 0, 1), opacity 250ms cubic-bezier(0.2, 0, 0, 1);
+    }
+    dialog#medconnect-drawer:not([open]) {
+      display: none;
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col bg-light-surface">
+
+    <!-- 2. Header (Consistent with MedConnect Home, Job Portal & Shop) -->
+    <header class="sticky top-0 z-30 bg-light-surface border-b border-light-outline-variant">
+      <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-2 sm:gap-4">
+
+        <!-- Left: Logo + Hamburger Menu beside logo -->
+        <div class="flex items-center gap-2 sm:gap-4 shrink-0">
+          <a href="index.html" class="inline-flex items-center gap-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary rounded-sm">
+            <span class="inline-flex items-center justify-center w-8 h-8 sm:w-9 sm:h-9 rounded-md bg-light-primary text-light-on-primary shadow-sm" aria-hidden="true">
+              <svg class="w-4 h-4 sm:w-5 sm:h-5" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M10 4H14V10H20V14H14V20H10V14H4V10H10V4Z" fill="currentColor"></path>
+              </svg>
+            </span>
+            <span data-design-text-token="title-md" class="font-headline text-title-md text-navy tracking-tight">MedConnect</span>
+          </a>
+
+          <!-- COMPONENT: button-icon -->
+          <button id="drawer-open-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Open navigation menu" aria-controls="medconnect-drawer" aria-expanded="false" class="inline-flex items-center justify-center w-9 h-9 sm:w-10 sm:h-10 rounded bg-light-surface text-navy border border-light-outline-variant hover:bg-light-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[20px] sm:text-[22px]" aria-hidden="true">menu</span>
+          </button>
+        </div>
+
+        <!-- Right: Login & Sign Up -->
+        <div class="flex items-center gap-1.5 sm:gap-3 shrink-0 min-w-0">
+          <!-- COMPONENT: button-secondary -->
+          <a href="#login" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-2 px-2.5 sm:px-5 py-2 sm:py-2.5 rounded-md bg-light-surface text-navy border border-light-outline-variant font-label text-label-lg hover:bg-light-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary transition-colors duration-state-change ease-state-change whitespace-nowrap">
+            <span data-design-text-token="label-lg">Login</span>
+          </a>
+
+          <!-- COMPONENT: button-primary -->
+          <a href="#signup" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-2 px-2.5 sm:px-6 py-2 sm:py-2.5 rounded-md bg-light-primary text-light-on-primary font-label text-label-lg shadow-sm hover:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary transition-colors duration-state-change ease-state-change whitespace-nowrap">
+            <span data-design-text-token="label-lg">Sign Up</span>
+          </a>
+        </div>
+
+      </div>
+    </header>
+
+    <!-- Slide-in Navigation Drawer (Initially Closed, Exactly 4 Options) -->
+    <!-- COMPONENT: drawer-left -->
+    <dialog id="medconnect-drawer" data-component-id="drawer-left" data-component-type="drawer" data-component-variant="left" aria-labelledby="drawer-left-01-title" class="m-0 mr-auto h-full max-h-screen w-80 max-w-[85vw] bg-light-surface text-light-on-surface border-r border-light-outline-variant shadow-xl p-0 backdrop:bg-navy/40" >
+      <div class="flex flex-col h-full">
+        <header class="flex items-center justify-between px-6 py-5 border-b border-light-outline-variant">
+          <div class="flex items-center gap-2.5">
+            <span class="inline-flex items-center justify-center w-8 h-8 rounded-md bg-light-primary text-light-on-primary" aria-hidden="true">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M10 4H14V10H20V14H14V20H10V14H4V10H10V4Z" fill="currentColor"></path>
+              </svg>
+            </span>
+            <h2 id="drawer-left-01-title" data-design-text-token="title-md" class="font-title text-title-md text-navy">MedConnect</h2>
+          </div>
+          <button id="drawer-close-btn" type="button" aria-label="Close navigation" class="inline-flex items-center justify-center w-9 h-9 rounded text-light-on-surface-variant hover:bg-light-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+          </button>
+        </header>
+
+        <nav class="flex-1 overflow-y-auto p-4" aria-label="MedConnect services">
+          <ul class="flex flex-col gap-2">
+            <li>
+              <a href="jobportal.html" class="flex items-center gap-3.5 px-4 py-3.5 rounded-md text-navy hover:bg-light-surface-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary transition-colors duration-state-change ease-state-change">
+                <span class="material-symbols-outlined text-[22px] text-light-primary" aria-hidden="true">work</span>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Job Portal</span>
+              </a>
+            </li>
+            <li>
+              <a href="shop.html" class="flex items-center gap-3.5 px-4 py-3.5 rounded-md text-navy hover:bg-light-surface-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary transition-colors duration-state-change ease-state-change">
+                <span class="material-symbols-outlined text-[22px] text-light-primary" aria-hidden="true">shopping_bag</span>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Shop</span>
+              </a>
+            </li>
+            <li>
+              <a href="caretaker.html" aria-current="page" class="flex items-center gap-3.5 px-4 py-3.5 rounded-md bg-light-surface-container text-light-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary transition-colors duration-state-change ease-state-change">
+                <span class="material-symbols-outlined text-[22px] text-light-primary" aria-hidden="true">volunteer_activism</span>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Caretaker</span>
+              </a>
+            </li>
+            <li>
+              <a href="aichat.html" class="flex items-center gap-3.5 px-4 py-3.5 rounded-md text-navy hover:bg-light-surface-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary transition-colors duration-state-change ease-state-change">
+                <span class="material-symbols-outlined text-[22px] text-light-primary" aria-hidden="true">smart_toy</span>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">AI Chatbot</span>
+              </a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </dialog>
+
+    <main class="flex-1">
+
+      <!-- 3. Hero Section -->
+      <section class="relative bg-light-surface overflow-hidden">
+        <svg width="0" height="0" class="absolute pointer-events-none" aria-hidden="true">
+          <defs>
+            <clipPath id="caretaker-hero-curve" clipPathUnits="objectBoundingBox">
+              <path d="M 0.14,0.02 C 0.36,0.00 0.78,0.00 0.96,0.03 C 0.99,0.04 1.00,0.08 1.00,0.14 L 1.00,0.86 C 1.00,0.94 0.96,0.98 0.88,0.99 C 0.60,1.00 0.24,0.99 0.06,0.98 C 0.01,0.97 0.00,0.92 0.01,0.82 C 0.02,0.66 0.01,0.48 0.05,0.32 C 0.09,0.17 0.07,0.04 0.14,0.02 Z"></path>
+            </clipPath>
+          </defs>
+        </svg>
+
+        <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20">
+          <div class="grid grid-cols-1 lg:grid-cols-[54fr_46fr] items-center gap-10 lg:gap-12">
+
+            <!-- Left Column: Headline, Supporting Text & Caretaker Search Bar -->
+            <div class="flex flex-col items-start gap-6">
+              <div class="flex flex-col gap-4">
+                <!-- COMPONENT: typography-display -->
+                <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-display text-display-lg-mobile lg:text-display-lg text-navy text-balance">Compassionate Care, Right at Home.</h1>
+
+                <!-- COMPONENT: typography-body -->
+                <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant text-pretty max-w-prose">Find trusted caretakers who provide personalised assistance and support for your loved ones.</p>
+              </div>
+
+              <!-- Search by Location + Select Care Service -->
+              <form id="caretaker-search-form" class="w-full rounded-xl bg-light-surface border border-light-outline-variant p-3 sm:p-4 shadow-md" role="search" aria-label="Search home caretakers">
+                <div class="grid grid-cols-1 sm:grid-cols-[1fr_1.15fr_auto] gap-3 items-center">
+                  <label class="flex items-center gap-2.5 px-3 py-2.5 rounded-md bg-light-surface-container-low border border-light-outline-variant focus-within:border-light-primary focus-within:bg-light-surface transition-colors duration-state-change">
+                    <span class="material-symbols-outlined text-[20px] text-light-primary shrink-0" aria-hidden="true">location_on</span>
+                    <input id="search-care-location" type="text" placeholder="City or location" aria-label="Search by location" class="w-full bg-transparent border-0 p-0 font-body text-body-md text-navy placeholder:text-light-outline focus:ring-0">
+                  </label>
+
+                  <label class="flex items-center gap-2 px-3 py-2.5 rounded-md bg-light-surface-container-low border border-light-outline-variant focus-within:border-light-primary focus-within:bg-light-surface transition-colors duration-state-change">
+                    <span class="material-symbols-outlined text-[20px] text-light-primary shrink-0" aria-hidden="true">volunteer_activism</span>
+                    <select id="search-care-service" aria-label="Select care service" class="w-full bg-transparent border-0 p-0 font-body text-body-md text-navy focus:ring-0">
+                      <option value>All Care Services</option>
+                      <option value="Elderly Care">Elderly Care</option>
+                      <option value="Patient Care">Patient Care</option>
+                      <option value="Post-Surgery Care">Post-Surgery Care</option>
+                      <option value="Bedside Assistance">Bedside Assistance</option>
+                      <option value="Personal Care Assistance">Personal Care Assistance</option>
+                      <option value="Special Needs Support">Special Needs Support</option>
+                      <option value="Home Nursing Assistance">Home Nursing Assistance</option>
+                      <option value="Daily Living Assistance">Daily Living Assistance</option>
+                    </select>
+                  </label>
+
+                  <!-- COMPONENT: button-primary -->
+                  <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-md bg-light-primary text-light-on-primary font-label text-label-lg shadow-sm hover:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary transition-colors duration-state-change ease-state-change whitespace-nowrap">
+                    <span data-design-text-token="label-lg">Search</span>
+                  </button>
+                </div>
+              </form>
+            </div>
+
+            <!-- Right Column: Realistic Home Caretaker & Elderly Patient Photograph -->
+            <div class="w-full">
+              <div class="w-full overflow-hidden bg-light-surface-container-low shadow-lg" style="clip-path: url(#caretaker-hero-curve);">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrBKvf5zOdCSnWWVTg9gdd4BZ-EJ-5Vw9NB0nG9UE9RWMuxu97WQ5v2D8a5y8usaEsYPZVaVYiL3wnCvJe3FiykRV31pbD7S5INKMmxoqcsVwfDUCQkXXoiHWKid5-DERwlP8wplayWvOp3bEZztQWvRG4nqyU1rTUNbr9mv1-g8U32igns1r6hCimJlkNp-yKUrX4IcUnx2Q4V2dq5m5kf8sg8wCN7ft0hZSILAUhsEq9k3aZ3mfnOqHAxphZaUhgkuZQ" alt="Professional caretaker warmly assisting a smiling elderly patient in a bright, comfortable home living room" class="w-full h-auto min-h-[260px] sm:min-h-[360px] lg:min-h-[420px] object-cover object-center block">
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Care Services (8 Cards) -->
+      <section class="bg-light-surface-container-low border-y border-light-outline-variant py-14 sm:py-16">
+        <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 flex flex-col gap-8">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+            <div class="flex flex-col gap-2">
+              <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-navy">Care Services</h2>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Select a home healthcare service to explore sample caretaker profiles tailored to your family&#39;s needs.</p>
+            </div>
+            <button id="reset-care-filter-btn" type="button" class="hidden self-start sm:self-auto inline-flex items-center gap-1.5 px-3.5 py-2 rounded-md bg-light-surface text-light-primary border border-light-outline-variant font-label text-label-md hover:bg-light-surface-container transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">restart_alt</span>
+              <span data-design-text-token="label-md">Show All Caretakers</span>
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5 items-stretch">
+            <button type="button" data-service="Elderly Care" class="service-card h-full text-left flex flex-col gap-3 p-5 rounded-xl bg-light-surface border border-light-outline-variant shadow-sm hover:border-light-primary hover:bg-light-surface-container transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary">
+              <span class="inline-flex items-center justify-center w-11 h-11 rounded-md bg-light-surface-container text-light-primary" aria-hidden="true">
+                <span class="material-symbols-outlined text-[24px]">elderly</span>
+              </span>
+              <span data-design-text-token="title-md" class="font-title text-title-md text-navy">Elderly Care</span>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Compassionate companionship, mobility support, and routine wellness checks for seniors.</p>
+            </button>
+
+            <button type="button" data-service="Patient Care" class="service-card h-full text-left flex flex-col gap-3 p-5 rounded-xl bg-light-surface border border-light-outline-variant shadow-sm hover:border-light-primary hover:bg-light-surface-container transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary">
+              <span class="inline-flex items-center justify-center w-11 h-11 rounded-md bg-light-surface-container text-light-primary" aria-hidden="true">
+                <span class="material-symbols-outlined text-[24px]">healing</span>
+              </span>
+              <span data-design-text-token="title-md" class="font-title text-title-md text-navy">Patient Care</span>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Dedicated day or night monitoring, medication reminders, and comfort care at home.</p>
+            </button>
+
+            <button type="button" data-service="Post-Surgery Care" class="service-card h-full text-left flex flex-col gap-3 p-5 rounded-xl bg-light-surface border border-light-outline-variant shadow-sm hover:border-light-primary hover:bg-light-surface-container transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary">
+              <span class="inline-flex items-center justify-center w-11 h-11 rounded-md bg-light-surface-container text-light-primary" aria-hidden="true">
+                <span class="material-symbols-outlined text-[24px]">medical_services</span>
+              </span>
+              <span data-design-text-token="title-md" class="font-title text-title-md text-navy">Post-Surgery Care</span>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Structured recovery assistance, wound dressing support, and guided mobility exercises.</p>
+            </button>
+
+            <button type="button" data-service="Bedside Assistance" class="service-card h-full text-left flex flex-col gap-3 p-5 rounded-xl bg-light-surface border border-light-outline-variant shadow-sm hover:border-light-primary hover:bg-light-surface-container transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary">
+              <span class="inline-flex items-center justify-center w-11 h-11 rounded-md bg-light-surface-container text-light-primary" aria-hidden="true">
+                <span class="material-symbols-outlined text-[24px]">bed</span>
+              </span>
+              <span data-design-text-token="title-md" class="font-title text-title-md text-navy">Bedside Assistance</span>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Attentive 12-hour or 24-hour bedside support for bedridden and recovering patients.</p>
+            </button>
+
+            <button type="button" data-service="Personal Care Assistance" class="service-card h-full text-left flex flex-col gap-3 p-5 rounded-xl bg-light-surface border border-light-outline-variant shadow-sm hover:border-light-primary hover:bg-light-surface-container transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary">
+              <span class="inline-flex items-center justify-center w-11 h-11 rounded-md bg-light-surface-container text-light-primary" aria-hidden="true">
+                <span class="material-symbols-outlined text-[24px]">volunteer_activism</span>
+              </span>
+              <span data-design-text-token="title-md" class="font-title text-title-md text-navy">Personal Care Assistance</span>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Respectful help with bathing, grooming, dressing, and daily personal hygiene.</p>
+            </button>
+
+            <button type="button" data-service="Special Needs Support" class="service-card h-full text-left flex flex-col gap-3 p-5 rounded-xl bg-light-surface border border-light-outline-variant shadow-sm hover:border-light-primary hover:bg-light-surface-container transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary">
+              <span class="inline-flex items-center justify-center w-11 h-11 rounded-md bg-light-surface-container text-light-primary" aria-hidden="true">
+                <span class="material-symbols-outlined text-[24px]">accessible</span>
+              </span>
+              <span data-design-text-token="title-md" class="font-title text-title-md text-navy">Special Needs Support</span>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Patient, trained caregivers supporting neurological, developmental, and mobility needs.</p>
+            </button>
+
+            <button type="button" data-service="Home Nursing Assistance" class="service-card h-full text-left flex flex-col gap-3 p-5 rounded-xl bg-light-surface border border-light-outline-variant shadow-sm hover:border-light-primary hover:bg-light-surface-container transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary">
+              <span class="inline-flex items-center justify-center w-11 h-11 rounded-md bg-light-surface-container text-light-primary" aria-hidden="true">
+                <span class="material-symbols-outlined text-[24px]">health_and_safety</span>
+              </span>
+              <span data-design-text-token="title-md" class="font-title text-title-md text-navy">Home Nursing Assistance</span>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Qualified nursing support for vitals monitoring, injections, and clinical care plans.</p>
+            </button>
+
+            <button type="button" data-service="Daily Living Assistance" class="service-card h-full text-left flex flex-col gap-3 p-5 rounded-xl bg-light-surface border border-light-outline-variant shadow-sm hover:border-light-primary hover:bg-light-surface-container transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary">
+              <span class="inline-flex items-center justify-center w-11 h-11 rounded-md bg-light-surface-container text-light-primary" aria-hidden="true">
+                <span class="material-symbols-outlined text-[24px]">support_agent</span>
+              </span>
+              <span data-design-text-token="title-md" class="font-title text-title-md text-navy">Daily Living Assistance</span>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Meal preparation, light housekeeping, and accompaniment to clinic appointments.</p>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. Featured Caretakers -->
+      <section id="featured-caretakers-section" class="bg-light-surface py-14 sm:py-16">
+        <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 flex flex-col gap-8">
+          <div class="flex flex-col gap-2">
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-navy">Featured Caretakers</h2>
+            <p id="caretakers-count-label" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Showing 6 sample home healthcare caretaker profiles.</p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch">
+
+            <!-- Caretaker 1 -->
+            <article class="caretaker-card h-full flex flex-col justify-between gap-5 p-6 rounded-xl bg-light-surface border border-light-outline-variant shadow-sm" data-service="Elderly Care" data-location="Bengaluru">
+              <div class="flex flex-col gap-4">
+                <div class="flex items-start gap-4">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrDWJNZsPx5jFprltLXNqwODjQTJ3aeGTeCjZ07soNFZYrC630TzhLwT5ssGU5gdk2IDO6P881qetYw-81WT8Ynymrc2k-gV9hbWL5YzXi_ggUR-RSgFFw0eeicoyf0MmE30uNJCwDxJF20Z4lCC5D_MERZ2hTwogIIVVPsVEs0IWJRBPPDMCZEPAX6EtwyboYJ8Mm8WOpHsptGeIYNeMf4S7QtdrIUQq4bXr1khILRAZV3qpys" alt="Ananya Nair" class="w-16 h-16 rounded-full object-cover border border-light-outline-variant shrink-0">
+                  <div class="flex flex-col gap-1 min-w-0">
+                    <div class="flex flex-wrap items-center gap-2">
+                      <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-navy">Ananya Nair</h3>
+                      <span data-design-text-token="label-sm" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-light-primary/10 text-light-primary font-label text-label-sm">
+                        <span class="material-symbols-outlined text-[14px]" aria-hidden="true">verified</span>Sample
+                      </span>
+                    </div>
+                    <p data-design-text-token="label-md" class="font-label text-label-md text-light-primary">Elderly Care</p>
+                  </div>
+                </div>
+
+                <div class="flex flex-col gap-2 pt-3 border-t border-light-outline-variant text-light-on-surface-variant">
+                  <div class="flex items-center gap-2">
+                    <span class="material-symbols-outlined text-[18px] text-light-primary" aria-hidden="true">location_on</span>
+                    <span data-design-text-token="body-md" class="font-body text-body-md">Bengaluru, Karnataka</span>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <span class="material-symbols-outlined text-[18px] text-light-primary" aria-hidden="true">workspace_premium</span>
+                    <span data-design-text-token="body-md" class="font-body text-body-md tabular-nums">7 years experience · English, Hindi, Kannada</span>
+                  </div>
+                  <div class="flex items-center justify-between gap-2 pt-1">
+                    <span data-design-text-token="label-md" class="inline-flex items-center gap-1 font-label text-label-md text-navy tabular-nums">
+                      <span class="material-symbols-outlined text-[16px] text-light-primary" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>4.9 (64 reviews)
+                    </span>
+                    <span data-design-text-token="title-md" class="font-title text-title-md text-navy tabular-nums">₹900 / day</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-2 gap-3 pt-2">
+                <button type="button" class="inline-flex items-center justify-center px-3 py-2.5 rounded-md bg-light-surface text-navy border border-light-outline-variant font-label text-label-md hover:bg-light-surface-container-low transition-colors duration-state-change whitespace-nowrap">
+                  <span data-design-text-token="label-md">View Profile</span>
+                </button>
+                <button type="button" class="inline-flex items-center justify-center px-3 py-2.5 rounded-md bg-light-primary text-light-on-primary font-label text-label-md shadow-sm hover:bg-light-primary-container transition-colors duration-state-change whitespace-nowrap">
+                  <span data-design-text-token="label-md">Book Caretaker</span>
+                </button>
+              </div>
+            </article>
+
+            <!-- Caretaker 2 -->
+            <article class="caretaker-card h-full flex flex-col justify-between gap-5 p-6 rounded-xl bg-light-surface border border-light-outline-variant shadow-sm" data-service="Post-Surgery Care" data-location="Mumbai">
+              <div class="flex flex-col gap-4">
+                <div class="flex items-start gap-4">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrDFcFa57MYnMqXymZkhAgk6ilbdBWhZV7LwNn_Cun9SU6P3WqPlHPNazy_Ryn_2JeH5sGN-I403eo46wAWmVdiTsI-8TZxCK49fDcxXqi9EcNjyXR87cOLTNDg6fY5Nk1QDsZD-vShvZmeBzZYm5LvF1jHlMjE4SBkD0rPAh8OCEVr-WE4aHnDO12dWFyp8-yUWKpGV9EiZOG7ZHv4v-3gCMl3p6lfWzp1qg5xp_JAPTViCxac" alt="Rajesh Verma" class="w-16 h-16 rounded-full object-cover border border-light-outline-variant shrink-0">
+                  <div class="flex flex-col gap-1 min-w-0">
+                    <div class="flex flex-wrap items-center gap-2">
+                      <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-navy">Rajesh Verma</h3>
+                      <span data-design-text-token="label-sm" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-light-primary/10 text-light-primary font-label text-label-sm">
+                        <span class="material-symbols-outlined text-[14px]" aria-hidden="true">verified</span>Sample
+                      </span>
+                    </div>
+                    <p data-design-text-token="label-md" class="font-label text-label-md text-light-primary">Post-Surgery Care</p>
+                  </div>
+                </div>
+
+                <div class="flex flex-col gap-2 pt-3 border-t border-light-outline-variant text-light-on-surface-variant">
+                  <div class="flex items-center gap-2">
+                    <span class="material-symbols-outlined text-[18px] text-light-primary" aria-hidden="true">location_on</span>
+                    <span data-design-text-token="body-md" class="font-body text-body-md">Mumbai, Maharashtra</span>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <span class="material-symbols-outlined text-[18px] text-light-primary" aria-hidden="true">workspace_premium</span>
+                    <span data-design-text-token="body-md" class="font-body text-body-md tabular-nums">9 years experience · English, Hindi, Marathi</span>
+                  </div>
+                  <div class="flex items-center justify-between gap-2 pt-1">
+                    <span data-design-text-token="label-md" class="inline-flex items-center gap-1 font-label text-label-md text-navy tabular-nums">
+                      <span class="material-symbols-outlined text-[16px] text-light-primary" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>4.8 (52 reviews)
+                    </span>
+                    <span data-design-text-token="title-md" class="font-title text-title-md text-navy tabular-nums">₹1,100 / day</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-2 gap-3 pt-2">
+                <button type="button" class="inline-flex items-center justify-center px-3 py-2.5 rounded-md bg-light-surface text-navy border border-light-outline-variant font-label text-label-md hover:bg-light-surface-container-low transition-colors duration-state-change whitespace-nowrap">
+                  <span data-design-text-token="label-md">View Profile</span>
+                </button>
+                <button type="button" class="inline-flex items-center justify-center px-3 py-2.5 rounded-md bg-light-primary text-light-on-primary font-label text-label-md shadow-sm hover:bg-light-primary-container transition-colors duration-state-change whitespace-nowrap">
+                  <span data-design-text-token="label-md">Book Caretaker</span>
+                </button>
+              </div>
+            </article>
+
+            <!-- Caretaker 3 -->
+            <article class="caretaker-card h-full flex flex-col justify-between gap-5 p-6 rounded-xl bg-light-surface border border-light-outline-variant shadow-sm" data-service="Home Nursing Assistance" data-location="Chennai">
+              <div class="flex flex-col gap-4">
+                <div class="flex items-start gap-4">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrBdXw75fL8OTyhkEg8LHA5-jSsjUytSMNmHXCKXNjBkfP97d5RD_h_SCGhj_oUmB7F45d00hi63m8U-RXcS_u6xFygk_FBjLLH9tZAIgGh-EoduncBApU-Rm6RqB8z8HyXVjvhGdq3XmCtg1rxSXyAdsy8lrvRQTAjqAAOd8WZrC2bo1kBYqwif0TzZ0zIiVXBcb_MVDB3qMPflAN86Q4YpIvxYNkLPnqRpEXqyO2nf7ZrZ-jk" alt="Meera Krishnan" class="w-16 h-16 rounded-full object-cover border border-light-outline-variant shrink-0">
+                  <div class="flex flex-col gap-1 min-w-0">
+                    <div class="flex flex-wrap items-center gap-2">
+                      <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-navy">Meera Krishnan</h3>
+                      <span data-design-text-token="label-sm" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-light-primary/10 text-light-primary font-label text-label-sm">
+                        <span class="material-symbols-outlined text-[14px]" aria-hidden="true">verified</span>Sample
+                      </span>
+                    </div>
+                    <p data-design-text-token="label-md" class="font-label text-label-md text-light-primary">Home Nursing Assistance</p>
+                  </div>
+                </div>
+
+                <div class="flex flex-col gap-2 pt-3 border-t border-light-outline-variant text-light-on-surface-variant">
+                  <div class="flex items-center gap-2">
+                    <span class="material-symbols-outlined text-[18px] text-light-primary" aria-hidden="true">location_on</span>
+                    <span data-design-text-token="body-md" class="font-body text-body-md">Chennai, Tamil Nadu</span>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <span class="material-symbols-outlined text-[18px] text-light-primary" aria-hidden="true">workspace_premium</span>
+                    <span data-design-text-token="body-md" class="font-body text-body-md tabular-nums">5 years experience · English, Tamil</span>
+                  </div>
+                  <div class="flex items-center justify-between gap-2 pt-1">
+                    <span data-design-text-token="label-md" class="inline-flex items-center gap-1 font-label text-label-md text-navy tabular-nums">
+                      <span class="material-symbols-outlined text-[16px] text-light-primary" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>4.9 (78 reviews)
+                    </span>
+                    <span data-design-text-token="title-md" class="font-title text-title-md text-navy tabular-nums">₹1,250 / day</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-2 gap-3 pt-2">
+                <button type="button" class="inline-flex items-center justify-center px-3 py-2.5 rounded-md bg-light-surface text-navy border border-light-outline-variant font-label text-label-md hover:bg-light-surface-container-low transition-colors duration-state-change whitespace-nowrap">
+                  <span data-design-text-token="label-md">View Profile</span>
+                </button>
+                <button type="button" class="inline-flex items-center justify-center px-3 py-2.5 rounded-md bg-light-primary text-light-on-primary font-label text-label-md shadow-sm hover:bg-light-primary-container transition-colors duration-state-change whitespace-nowrap">
+                  <span data-design-text-token="label-md">Book Caretaker</span>
+                </button>
+              </div>
+            </article>
+
+            <!-- Caretaker 4 -->
+            <article class="caretaker-card h-full flex flex-col justify-between gap-5 p-6 rounded-xl bg-light-surface border border-light-outline-variant shadow-sm" data-service="Bedside Assistance" data-location="New Delhi">
+              <div class="flex flex-col gap-4">
+                <div class="flex items-start gap-4">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrB2cuPcT3CvkN_vKUfg4v86rnLBOA9syWzeJS44t0tB3U672aAIA_jxPfvfxbP7Uc9TOsv7AlOSxwWioLIWx3az2qea-D2z5B-mfLHn42Cypg4Nd4SnR03-yLjEhApK6QLvoFfFuWf3K9c_IIq7RjY8gX8otHXhXl5WExdFOjd1-MNW_ZYOY7HtDA76iahf16Y5g5xiVa4NOYIWXVfh-ReULkzeMIFkAC5lpOZEcxKGmFo2uRk" alt="Suresh Patel" class="w-16 h-16 rounded-full object-cover border border-light-outline-variant shrink-0">
+                  <div class="flex flex-col gap-1 min-w-0">
+                    <div class="flex flex-wrap items-center gap-2">
+                      <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-navy">Suresh Patel</h3>
+                      <span data-design-text-token="label-sm" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-light-primary/10 text-light-primary font-label text-label-sm">
+                        <span class="material-symbols-outlined text-[14px]" aria-hidden="true">verified</span>Sample
+                      </span>
+                    </div>
+                    <p data-design-text-token="label-md" class="font-label text-label-md text-light-primary">Bedside Assistance</p>
+                  </div>
+                </div>
+
+                <div class="flex flex-col gap-2 pt-3 border-t border-light-outline-variant text-light-on-surface-variant">
+                  <div class="flex items-center gap-2">
+                    <span class="material-symbols-outlined text-[18px] text-light-primary" aria-hidden="true">location_on</span>
+                    <span data-design-text-token="body-md" class="font-body text-body-md">New Delhi, Delhi</span>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <span class="material-symbols-outlined text-[18px] text-light-primary" aria-hidden="true">workspace_premium</span>
+                    <span data-design-text-token="body-md" class="font-body text-body-md tabular-nums">10 years experience · Hindi, Gujarati, English</span>
+                  </div>
+                  <div class="flex items-center justify-between gap-2 pt-1">
+                    <span data-design-text-token="label-md" class="inline-flex items-center gap-1 font-label text-label-md text-navy tabular-nums">
+                      <span class="material-symbols-outlined text-[16px] text-light-primary" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>4.8 (91 reviews)
+                    </span>
+                    <span data-design-text-token="title-md" class="font-title text-title-md text-navy tabular-nums">₹950 / day</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-2 gap-3 pt-2">
+                <button type="button" class="inline-flex items-center justify-center px-3 py-2.5 rounded-md bg-light-surface text-navy border border-light-outline-variant font-label text-label-md hover:bg-light-surface-container-low transition-colors duration-state-change whitespace-nowrap">
+                  <span data-design-text-token="label-md">View Profile</span>
+                </button>
+                <button type="button" class="inline-flex items-center justify-center px-3 py-2.5 rounded-md bg-light-primary text-light-on-primary font-label text-label-md shadow-sm hover:bg-light-primary-container transition-colors duration-state-change whitespace-nowrap">
+                  <span data-design-text-token="label-md">Book Caretaker</span>
+                </button>
+              </div>
+            </article>
+
+            <!-- Caretaker 5 -->
+            <article class="caretaker-card h-full flex flex-col justify-between gap-5 p-6 rounded-xl bg-light-surface border border-light-outline-variant shadow-sm" data-service="Special Needs Support" data-location="Hyderabad">
+              <div class="flex flex-col gap-4">
+                <div class="flex items-start gap-4">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrCZ6YHBQcmA1k7RQm8QAIyqp5V1sDlGK8zxSZ5NbLf99zE5FQMw-3FkWhoOVOdhyCxptOM-PaElkeVpQn9gm0bn42gl3kLg9xuaKvk-ubTmcECLxEmOPXt-aN30kC8gKGZpkcUBBtl55sB9vU_QNI47-Y8xFGY_IzZ1_iqg5f_Ya6aYF-U3OOBElu2AK0XzsH2yQ1Lt15irwNaXTcJe0hvmVXl2cKc2M3wMeF2Krv6FMnkFQN8" alt="Kavita Deshmukh" class="w-16 h-16 rounded-full object-cover border border-light-outline-variant shrink-0">
+                  <div class="flex flex-col gap-1 min-w-0">
+                    <div class="flex flex-wrap items-center gap-2">
+                      <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-navy">Kavita Deshmukh</h3>
+                      <span data-design-text-token="label-sm" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-light-primary/10 text-light-primary font-label text-label-sm">
+                        <span class="material-symbols-outlined text-[14px]" aria-hidden="true">verified</span>Sample
+                      </span>
+                    </div>
+                    <p data-design-text-token="label-md" class="font-label text-label-md text-light-primary">Special Needs Support</p>
+                  </div>
+                </div>
+
+                <div class="flex flex-col gap-2 pt-3 border-t border-light-outline-variant text-light-on-surface-variant">
+                  <div class="flex items-center gap-2">
+                    <span class="material-symbols-outlined text-[18px] text-light-primary" aria-hidden="true">location_on</span>
+                    <span data-design-text-token="body-md" class="font-body text-body-md">Hyderabad, Telangana</span>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <span class="material-symbols-outlined text-[18px] text-light-primary" aria-hidden="true">workspace_premium</span>
+                    <span data-design-text-token="body-md" class="font-body text-body-md tabular-nums">6 years experience · English, Telugu, Hindi</span>
+                  </div>
+                  <div class="flex items-center justify-between gap-2 pt-1">
+                    <span data-design-text-token="label-md" class="inline-flex items-center gap-1 font-label text-label-md text-navy tabular-nums">
+                      <span class="material-symbols-outlined text-[16px] text-light-primary" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>4.9 (47 reviews)
+                    </span>
+                    <span data-design-text-token="title-md" class="font-title text-title-md text-navy tabular-nums">₹1,050 / day</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-2 gap-3 pt-2">
+                <button type="button" class="inline-flex items-center justify-center px-3 py-2.5 rounded-md bg-light-surface text-navy border border-light-outline-variant font-label text-label-md hover:bg-light-surface-container-low transition-colors duration-state-change whitespace-nowrap">
+                  <span data-design-text-token="label-md">View Profile</span>
+                </button>
+                <button type="button" class="inline-flex items-center justify-center px-3 py-2.5 rounded-md bg-light-primary text-light-on-primary font-label text-label-md shadow-sm hover:bg-light-primary-container transition-colors duration-state-change whitespace-nowrap">
+                  <span data-design-text-token="label-md">Book Caretaker</span>
+                </button>
+              </div>
+            </article>
+
+            <!-- Caretaker 6 -->
+            <article class="caretaker-card h-full flex flex-col justify-between gap-5 p-6 rounded-xl bg-light-surface border border-light-outline-variant shadow-sm" data-service="Daily Living Assistance" data-location="Bengaluru">
+              <div class="flex flex-col gap-4">
+                <div class="flex items-start gap-4">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrAIfJ6REFNY3oyt-DPCAcmAiGPwyIBtM1CB0J3sR0GDZY1xh79TIE9PlBxH5Utfi-SvyS8zofxETspKIZlpW4lDBtCMfjB3ANPPvi2f2dHvuSTOdOBogEe4KBCQ7CH_7qkZDThtqdG4Tqby744Y9e0yiQRnhRnyjo8AlauzlvirnGB8gEHIdz3kfT01KwfrXngO1AJporM2t7yCnOLhiPWpxD37YzMaq_vTY2vM64HaZMCmbw" alt="Deepak Sharma" class="w-16 h-16 rounded-full object-cover border border-light-outline-variant shrink-0">
+                  <div class="flex flex-col gap-1 min-w-0">
+                    <div class="flex flex-wrap items-center gap-2">
+                      <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-navy">Deepak Sharma</h3>
+                      <span data-design-text-token="label-sm" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-light-primary/10 text-light-primary font-label text-label-sm">
+                        <span class="material-symbols-outlined text-[14px]" aria-hidden="true">verified</span>Sample
+                      </span>
+                    </div>
+                    <p data-design-text-token="label-md" class="font-label text-label-md text-light-primary">Daily Living Assistance</p>
+                  </div>
+                </div>
+
+                <div class="flex flex-col gap-2 pt-3 border-t border-light-outline-variant text-light-on-surface-variant">
+                  <div class="flex items-center gap-2">
+                    <span class="material-symbols-outlined text-[18px] text-light-primary" aria-hidden="true">location_on</span>
+                    <span data-design-text-token="body-md" class="font-body text-body-md">Bengaluru, Karnataka</span>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <span class="material-symbols-outlined text-[18px] text-light-primary" aria-hidden="true">workspace_premium</span>
+                    <span data-design-text-token="body-md" class="font-body text-body-md tabular-nums">4 years experience · English, Hindi</span>
+                  </div>
+                  <div class="flex items-center justify-between gap-2 pt-1">
+                    <span data-design-text-token="label-md" class="inline-flex items-center gap-1 font-label text-label-md text-navy tabular-nums">
+                      <span class="material-symbols-outlined text-[16px] text-light-primary" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>4.7 (39 reviews)
+                    </span>
+                    <span data-design-text-token="title-md" class="font-title text-title-md text-navy tabular-nums">₹850 / day</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-2 gap-3 pt-2">
+                <button type="button" class="inline-flex items-center justify-center px-3 py-2.5 rounded-md bg-light-surface text-navy border border-light-outline-variant font-label text-label-md hover:bg-light-surface-container-low transition-colors duration-state-change whitespace-nowrap">
+                  <span data-design-text-token="label-md">View Profile</span>
+                </button>
+                <button type="button" class="inline-flex items-center justify-center px-3 py-2.5 rounded-md bg-light-primary text-light-on-primary font-label text-label-md shadow-sm hover:bg-light-primary-container transition-colors duration-state-change whitespace-nowrap">
+                  <span data-design-text-token="label-md">Book Caretaker</span>
+                </button>
+              </div>
+            </article>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. Why Choose MedConnect Caretakers? -->
+      <section class="bg-light-surface-container-low border-t border-light-outline-variant py-14 sm:py-16">
+        <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 flex flex-col gap-8">
+          <div class="flex flex-col gap-2">
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-navy">Why Choose MedConnect Caretakers?</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Safe, dependable home care designed around your family&#39;s peace of mind.</p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
+            <div class="h-full flex flex-col gap-4 p-6 rounded-xl bg-light-surface border border-light-outline-variant shadow-sm">
+              <span class="inline-flex items-center justify-center w-12 h-12 rounded-lg bg-light-surface-container text-light-primary" aria-hidden="true">
+                <span class="material-symbols-outlined text-[26px]">verified_user</span>
+              </span>
+              <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-navy">Background-verified caretakers.</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">The platform is designed to support identity, credential, and reference checks before profiles are approved.</p>
+            </div>
+
+            <div class="h-full flex flex-col gap-4 p-6 rounded-xl bg-light-surface border border-light-outline-variant shadow-sm">
+              <span class="inline-flex items-center justify-center w-12 h-12 rounded-lg bg-light-surface-container text-light-primary" aria-hidden="true">
+                <span class="material-symbols-outlined text-[26px]">diversity_1</span>
+              </span>
+              <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-navy">Personalised care matching.</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">Filter by care type, city, language, and shift schedule to match your loved one&#39;s routine.</p>
+            </div>
+
+            <div class="h-full flex flex-col gap-4 p-6 rounded-xl bg-light-surface border border-light-outline-variant shadow-sm">
+              <span class="inline-flex items-center justify-center w-12 h-12 rounded-lg bg-light-surface-container text-light-primary" aria-hidden="true">
+                <span class="material-symbols-outlined text-[26px]">support_agent</span>
+              </span>
+              <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-navy">Transparent rates and support.</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">Clear sample rates, review information, and responsive care coordination.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- 7. Footer -->
+    <footer class="bg-light-surface border-t border-light-outline-variant">
+      <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+        <a href="index.html" class="inline-flex items-center gap-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary rounded-sm">
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded-md bg-light-primary text-light-on-primary shadow-sm" aria-hidden="true">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M10 4H14V10H20V14H14V20H10V14H4V10H10V4Z" fill="currentColor"></path>
+            </svg>
+          </span>
+          <span data-design-text-token="title-md" class="font-headline text-title-md text-navy tracking-tight">MedConnect</span>
+        </a>
+
+        <nav aria-label="Footer navigation" class="flex flex-wrap items-center gap-x-6 gap-y-2">
+          <a href="#about" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant hover:text-navy transition-colors duration-state-change">About Us</a>
+          <a href="#contact" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant hover:text-navy transition-colors duration-state-change">Contact Us</a>
+          <a href="#help" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant hover:text-navy transition-colors duration-state-change">Help and Support</a>
+          <a href="#privacy" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant hover:text-navy transition-colors duration-state-change">Privacy Policy</a>
+          <a href="#terms" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant hover:text-navy transition-colors duration-state-change">Terms and Conditions</a>
+        </nav>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      var drawer = document.getElementById('medconnect-drawer');
+      var openBtn = document.getElementById('drawer-open-btn');
+      var closeBtn = document.getElementById('drawer-close-btn');
+
+      function openDrawer() {
+        if (!drawer) return;
+        if (typeof drawer.showModal === 'function') {
+          if (!drawer.open) drawer.showModal();
+        } else {
+          drawer.setAttribute('open', '');
+        }
+        if (openBtn) openBtn.setAttribute('aria-expanded', 'true');
+      }
+
+      function closeDrawer() {
+        if (!drawer) return;
+        if (typeof drawer.close === 'function') {
+          if (drawer.open) drawer.close();
+        } else {
+          drawer.removeAttribute('open');
+        }
+        if (openBtn) openBtn.setAttribute('aria-expanded', 'false');
+      }
+
+      if (openBtn) openBtn.addEventListener('click', openDrawer);
+      if (closeBtn) closeBtn.addEventListener('click', closeDrawer);
+      if (drawer) {
+        drawer.addEventListener('click', function (event) {
+          if (event.target === drawer) closeDrawer();
+        });
+        drawer.addEventListener('close', function () {
+          if (openBtn) openBtn.setAttribute('aria-expanded', 'false');
+        });
+      }
+
+      var searchForm = document.getElementById('caretaker-search-form');
+      var locInput = document.getElementById('search-care-location');
+      var serviceSelect = document.getElementById('search-care-service');
+      var resetBtn = document.getElementById('reset-care-filter-btn');
+      var countLabel = document.getElementById('caretakers-count-label');
+      var cards = Array.prototype.slice.call(document.querySelectorAll('.caretaker-card'));
+      var serviceCards = Array.prototype.slice.call(document.querySelectorAll('.service-card'));
+
+      function filterCaretakers(serviceOverride) {
+        var locQuery = locInput ? locInput.value.trim().toLowerCase() : '';
+        var selectedService = serviceOverride !== undefined
+          ? serviceOverride
+          : (serviceSelect ? serviceSelect.value : '');
+        var visible = 0;
+
+        cards.forEach(function (card) {
+          var cardLoc = (card.getAttribute('data-location') || '').toLowerCase();
+          var cardSvc = (card.getAttribute('data-service') || '').toLowerCase();
+          var matchesLoc = !locQuery || cardLoc.indexOf(locQuery) !== -1;
+          var matchesSvc = !selectedService || cardSvc === selectedService.toLowerCase();
+
+          if (matchesLoc && matchesSvc) {
+            card.classList.remove('hidden');
+            visible += 1;
+          } else {
+            card.classList.add('hidden');
+          }
+        });
+
+        if (countLabel) {
+          countLabel.textContent = visible === 6
+            ? 'Showing 6 sample home healthcare caretaker profiles.'
+            : 'Showing ' + visible + ' matching ' + (visible === 1 ? 'caretaker' : 'caretakers') + '.';
+        }
+        if (resetBtn) {
+          if (locQuery || selectedService) {
+            resetBtn.classList.remove('hidden');
+          } else {
+            resetBtn.classList.add('hidden');
+          }
+        }
+      }
+
+      if (searchForm) {
+        searchForm.addEventListener('submit', function (event) {
+          event.preventDefault();
+          filterCaretakers();
+          var target = document.getElementById('featured-caretakers-section');
+          if (target) target.scrollIntoView({ behavior: 'smooth' });
+        });
+      }
+
+      serviceCards.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var svc = btn.getAttribute('data-service') || '';
+          if (serviceSelect) serviceSelect.value = svc;
+          filterCaretakers(svc);
+          var target = document.getElementById('featured-caretakers-section');
+          if (target) target.scrollIntoView({ behavior: 'smooth' });
+        });
+      });
+
+      if (resetBtn) {
+        resetBtn.addEventListener('click', function () {
+          if (locInput) locInput.value = '';
+          if (serviceSelect) serviceSelect.value = '';
+          filterCaretakers('');
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

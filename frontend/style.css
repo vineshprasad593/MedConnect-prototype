@@ -1,0 +1,198 @@
+
+/* ========================================
+   MEDCONNECT - GLOBAL STYLING
+======================================== */
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #FFFFFF;
+  color: #0B2249;
+  font-family: 'Instrument Sans', sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ========================================
+   SMOOTH TRANSITIONS
+======================================== */
+
+button,
+a,
+img,
+.material-symbols-outlined,
+.material-icons {
+  transition:
+    transform 200ms ease,
+    box-shadow 200ms ease,
+    background-color 200ms ease,
+    color 200ms ease,
+    opacity 200ms ease;
+}
+
+/* ========================================
+   BUTTON HOVER EFFECTS
+======================================== */
+
+button:hover,
+a[data-component-type="button"]:hover {
+  transform: scale(1.05);
+  box-shadow: 0 5px 14px rgba(11, 34, 73, 0.15);
+}
+
+button:active,
+a[data-component-type="button"]:active {
+  transform: scale(0.97);
+}
+
+/* ========================================
+   LOGO HOVER EFFECT
+======================================== */
+
+header a[href="index.html"] {
+  display: inline-flex;
+  transform-origin: left center;
+}
+
+header a[href="index.html"]:hover {
+  transform: scale(1.06);
+}
+
+/* ========================================
+   ICON HOVER EFFECTS
+======================================== */
+
+button:hover .material-symbols-outlined,
+a:hover .material-symbols-outlined {
+  transform: scale(1.12);
+}
+
+/* ========================================
+   NAVIGATION DRAWER
+======================================== */
+
+dialog#medconnect-drawer {
+  transition:
+    transform 250ms cubic-bezier(0.2, 0, 0, 1),
+    opacity 250ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+dialog#medconnect-drawer:not([open]) {
+  display: none;
+}
+
+dialog#medconnect-drawer nav a:hover {
+  transform: translateX(4px);
+  background-color: #EFF4FF;
+}
+
+/* ========================================
+   HERO IMAGE
+======================================== */
+
+main img {
+  transition: transform 350ms ease, box-shadow 350ms ease;
+}
+
+main img:hover {
+  transform: scale(1.015);
+}
+
+/* ========================================
+   FOCUS ACCESSIBILITY
+======================================== */
+
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid #0047C1;
+  outline-offset: 3px;
+}
+
+/* ========================================
+   REDUCED MOTION ACCESSIBILITY
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+/* ========================================
+   SMOOTH POPUP ANIMATIONS
+======================================== */
+
+/* Navigation drawer */
+dialog#medconnect-drawer {
+  opacity: 0;
+  transform: translateX(-25px);
+  transition:
+    opacity 300ms ease,
+    transform 300ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+dialog#medconnect-drawer[open] {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* Popup backdrop */
+dialog::backdrop {
+  background: rgba(11, 34, 73, 0);
+  transition: background 300ms ease;
+}
+
+dialog[open]::backdrop {
+  background: rgba(11, 34, 73, 0.55);
+}
+
+/* General modal popup animation */
+.popup,
+.modal,
+.popup-content,
+.modal-content {
+  opacity: 0;
+  transform: translateY(15px) scale(0.97);
+  transition:
+    opacity 250ms ease,
+    transform 250ms ease;
+}
+
+.popup.show,
+.modal.show,
+.popup-content.show,
+.modal-content.show {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+/* Popup buttons */
+.popup button:hover,
+.modal button:hover {
+  transform: scale(1.04);
+}
+
+/* Reduced motion accessibility */
+@media (prefers-reduced-motion: reduce) {
+  dialog,
+  dialog::backdrop,
+  .popup,
+  .modal,
+  .popup-content,
+  .modal-content {
+    transition: none !important;
+    transform: none !important;
+  }
+}
+body {
+    background: red !important;
+}
